@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Public restaurant brand details, contact numbers, location, delivery rules, and social media URLs managed by the admin.",
+      "type": "object",
+      "properties": {
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sloganAr": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "sloganEn": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "aboutText": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phonePrimary": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "phoneSecondary": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "minLength": 5, "maxLength": 30 },
+        "workingHours": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "deliveryFee": { "type": "number" },
+        "freeDeliveryMin": { "type": "number" },
+        "deliveryTimeText": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "tiktokUrl": { "type": "string", "maxLength": 300 },
+        "mapsUrl": { "type": "string", "maxLength": 400 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "nameAr",
+        "nameEn",
+        "sloganAr",
+        "sloganEn",
+        "aboutText",
+        "address",
+        "city",
+        "phonePrimary",
+        "whatsapp",
+        "workingHours",
+        "deliveryFee",
+        "freeDeliveryMin",
+        "deliveryTimeText",
+        "updatedAt"
+      ]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A dish on the Freeze Restaurant menu with one or more size/price variants.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": {
+          "type": "string",
+          "enum": ["pizza", "crepe", "syrian", "burger", "pasta", "fried-chicken", "feteer", "addons"]
+        },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "variants": { "type": "array", "description": "Bounded list (1-6) of {label, price} variant maps" },
+        "imageKey": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "featured": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "categoryId",
+        "name",
+        "description",
+        "variants",
+        "imageKey",
+        "featured",
+        "available",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional combo or discount offer displayed on the storefront and offers page.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "originalPrice": { "type": "number" },
+        "offerPrice": { "type": "number" },
+        "badgeText": { "type": "string", "maxLength": 40 },
+        "imageKey": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "originalPrice",
+        "offerPrice",
+        "badgeText",
+        "imageKey",
+        "active",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer food order submitted from the online menu. Contains customer PII and is readable only by admins.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 30 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "deliveryType": { "type": "string", "enum": ["delivery", "pickup"] },
+        "address": { "type": "string", "maxLength": 300 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "items": { "type": "array", "description": "Bounded list (1-30) of ordered line items" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "preparing", "on_the_way", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "customerPhone",
+        "deliveryType",
+        "address",
+        "notes",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted restaurant manager UID granted access to the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Global restaurant configuration document (/settings/restaurant)."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "All menu dishes and their size/price variants."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Promotional offers and combo deals."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders (PII protected; admin-only reads/updates)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin accounts."
+    }
+  }
+}

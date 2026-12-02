@@ -1,0 +1,6 @@
+{
+  "name": "مطعم فريز | Freeze Restaurant",
+  "description": "الموقع الرسمي لمطعم فريز — تصفح المنيو الكامل للبيتزا، الكريب، السماش برجر، الفرايد تشيكن، الفطائر، والباستا، واطلب أونلاين بسهولة مع لوحة تحكم متكاملة للمدير.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
